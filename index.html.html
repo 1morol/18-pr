@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Библиотека</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap');
+
+  :root {
+    --bg: #f5f0e8;
+    --card: #fff;
+    --text: #2c2416;
+    --muted: #7a6e5f;
+    --accent: #8b3a2a;
+    --accent2: #d4a843;
+    --border: #ddd5c4;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--text);
+    color: #f5f0e8;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    letter-spacing: 0.5px;
+  }
+
+  .logo span { color: var(--accent2); }
+
+  nav { display: flex; gap: 8px; align-items: center; }
+
+  .nav-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: #f5f0e8;
+    padding: 6px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all .2s;
+  }
+
+  .nav-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); }
+  .nav-btn.primary:hover { background: #a0452f; }
+
+  /* PAGES */
+  .page { display: none; max-width: 960px; margin: 0 auto; padding: 40px 24px; }
+  .page.active { display: block; }
+
+  /* MAIN PAGE */
+  .hero {
+    text-align: center;
+    padding: 48px 0 40px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 12px;
+  }
+
+  .hero p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+
+  .search-bar {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto;
+    gap: 0;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    background: none;
+  }
+
+  .search-bar button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    transition: background .2s;
+  }
+
+  .search-bar button:hover { background: #a0452f; }
+
+  /* BOOKS GRID */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin: 36px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 20px;
+  }
+
+  .book-card {
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid var(--border);
+  }
+
+  .book-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+
+  .book-cover {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+  }
+
+  .book-info { padding: 12px; }
+
+  .book-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .book-author { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+  .book-rating { font-size: 12px; color: var(--accent2); }
+
+  .fav-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(255,255,255,0.9);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s;
+  }
+
+  .fav-btn:hover { transform: scale(1.2); }
+
+  /* AUTH FORMS */
+  .auth-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .auth-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+    background: var(--bg);
+    transition: border-color .2s;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .btn-full {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+    margin-top: 8px;
+  }
+
+  .btn-full:hover { background: #a0452f; }
+
+  .auth-switch {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .auth-switch a { color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+  .msg { padding: 10px 14px; border-radius: 5px; margin-bottom: 16px; font-size: 14px; }
+  .msg.error { background: #fde8e8; color: #8b1a1a; }
+  .msg.success { background: #e8f5e8; color: #1a5c1a; }
+
+  /* BOOK DETAIL */
+  .book-detail { display: flex; gap: 36px; margin-bottom: 40px; }
+
+  .book-detail-cover {
+    width: 180px;
+    min-width: 180px;
+    height: 260px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+
+  .book-detail-info h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+  }
+
+  .book-detail-info .author { font-size: 17px; color: var(--muted); margin-bottom: 14px; }
+
+  .book-meta { display: flex; gap: 20px; margin-bottom: 16px; font-size: 14px; color: var(--muted); }
+
+  .book-desc { font-size: 15px; line-height: 1.7; color: #4a3d2e; }
+
+  .detail-actions { display: flex; gap: 12px; margin-top: 20px; }
+
+  .btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all .2s;
+  }
+
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #a0452f; }
+  .btn-outline { background: none; border: 1.5px solid var(--border); color: var(--text); }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* REVIEWS */
+  .reviews-section { margin-top: 40px; }
+
+  .review-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .review-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .reviewer-name { font-weight: 600; font-size: 15px; }
+  .review-stars { color: var(--accent2); font-size: 16px; }
+  .review-text { font-size: 14px; color: #4a3d2e; line-height: 1.6; }
+
+  .review-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 28px;
+  }
+
+  .review-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .stars-select { display: flex; gap: 8px; margin-bottom: 16px; }
+
+  .star-btn {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--border);
+    transition: color .1s;
+  }
+
+  .star-btn.active { color: var(--accent2); }
+
+  /* BACK BTN */
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+    padding: 0;
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .back-btn:hover { text-decoration: underline; }
+
+  /* PROFILE / FAVORITES */
+  .user-greeting {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .no-items { color: var(--muted); font-size: 15px; padding: 24px 0; }
+
+  /* TAG */
+  .genre-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: var(--accent2);
+    color: white;
+    font-weight: 600;
+  }
+
+  .search-results-info { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+  @media (max-width: 600px) {
+    .book-detail { flex-direction: column; }
+    .hero h1 { font-size: 28px; }
+    .books-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📚 <span>Книжная</span> Полка</div>
+  <nav id="nav">
+    <button class="nav-btn" onclick="showPage('home')">Каталог</button>
+    <button class="nav-btn" id="favNavBtn" onclick="showPage('favorites')" style="display:none">Избранное</button>
+    <button class="nav-btn" id="profileNavBtn" onclick="showPage('profile')" style="display:none">Профиль</button>
+    <button class="nav-btn primary" id="loginNavBtn" onclick="showPage('login')">Войти</button>
+    <button class="nav-btn" id="logoutNavBtn" style="display:none" onclick="logout()">Выйти</button>
+  </nav>
+</header>
+
+<!-- HOME PAGE -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>Добро пожаловать в библиотеку</h1>
+    <p>Ищите книги, оставляйте отзывы, сохраняйте в избранное</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Название или автор..." oninput="searchBooks()">
+      <button onclick="searchBooks()">Найти</button>
+    </div>
+  </div>
+  <div id="searchInfo" class="search-results-info" style="display:none"></div>
+  <div class="section-title" id="catalogTitle">Все книги</div>
+  <div class="books-grid" id="booksGrid"></div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="page" id="page-login">
+  <div class="auth-container">
+    <h2>Вход</h2>
+    <div id="loginMsg"></div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="mail@example.com">
+    </div>
+    <div class="form-group">
+      <label>Пароль</label>
+      <input type="password" id="loginPassword" placeholder="••••••••">
+    </div>
+    <button class="btn-full" onclick="login()">Войти</button>
+    <div class="auth-switch">Нет аккаунта? <a onclick="showPage('register')">Зарегистрироваться</a></div>
+  </div>
+</div>
+
+<!-- REGISTER PAGE -->
+<div class="page" id="page-register">
+  <div class="auth-container">
+    <h2>Регистрация</h2>
+    <div id="registerMsg"></div>
+    <div class="form-group">
+      <label>Имя</label>
+      <input type="text" id="regName" placeholder="Ваше имя">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail" placeholder="mail@example.com">
+    </div>
+    <div class="form-group">
+      <label>Пароль</label>
+      <input type="password" id="regPassword" placeholder="Минимум 6 символов">
+    </div>
+    <button class="btn-full" onclick="register()">Создать аккаунт</button>
+    <div class="auth-switch">Уже есть аккаунт? <a onclick="showPage('login')">Войти</a></div>
+  </div>
+</div>
+
+<!-- BOOK DETAIL PAGE -->
+<div class="page" id="page-book">
+  <button class="back-btn" onclick="showPage('home')">← Назад к каталогу</button>
+  <div id="bookDetailContent"></div>
+</div>
+
+<!-- FAVORITES PAGE -->
+<div class="page" id="page-favorites">
+  <div class="user-greeting">⭐ Избранное</div>
+  <p style="color:var(--muted);margin-bottom:24px">Книги, которые вы сохранили</p>
+  <div class="books-grid" id="favGrid"></div>
+  <div id="favEmpty" class="no-items" style="display:none">У вас пока нет избранных книг. Найдите книгу и нажмите ♡</div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="page" id="page-profile">
+  <div id="profileContent"></div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+
+const BOOKS = [
+  {
+    id: 1,
+    title: "Мастер и Маргарита",
+    author: "Михаил Булгаков",
+    year: 1967,
+    genre: "Роман",
+    emoji: "🌙",
+    color: "#1a1a2e",
+    textColor: "#e0d0ff",
+    desc: "Культовый роман о визите дьявола в советскую Москву. Сатира, любовная история и философские размышления о добре и зле переплетаются в этом шедевре русской литературы XX века."
+  },
+  {
+    id: 2,
+    title: "Преступление и наказание",
+    author: "Фёдор Достоевский",
+    year: 1866,
+    genre: "Роман",
+    emoji: "⚖️",
+    color: "#1c2e1a",
+    textColor: "#d0e8cc",
+    desc: "Психологический роман о студенте Раскольникове, совершившем убийство, и его последующих нравственных муках. Одно из величайших произведений мировой литературы."
+  },
+  {
+    id: 3,
+    title: "Война и мир",
+    author: "Лев Толстой",
+    year: 1869,
+    genre: "Роман-эпопея",
+    emoji: "⚔️",
+    color: "#2e1a1a",
+    textColor: "#f0d5c8",
+    desc: "Грандиозная эпопея о жизни русского общества в эпоху наполеоновских войн. Сотни персонажей, исторические события и глубокий анализ человеческой природы."
+  },
+  {
+    id: 4,
+    title: "Маленький принц",
+    author: "Антуан де Сент-Экзюпери",
+    year: 1943,
+    genre: "Сказка",
+    emoji: "🌹",
+    color: "#1a2e2e",
+    textColor: "#c8f0ee",
+    desc: "Трогательная философская сказка о маленьком принце, путешествующем по вселенной. Простая история, несущая в себе глубокий смысл о любви, дружбе и смысле жизни."
+  },
+  {
+    id: 5,
+    title: "1984",
+    author: "Джордж Оруэлл",
+    year: 1949,
+    genre: "Антиутопия",
+    emoji: "👁️",
+    color: "#2a2a2a",
+    textColor: "#e0e0e0",
+    desc: "Антиутопический роман о тоталитарном государстве будущего, где Большой Брат следит за каждым. Предупреждение о последствиях потери свободы и правды."
+  }
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+
+let users = JSON.parse(localStorage.getItem('lib_users') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('lib_current') || 'null');
+let favorites = JSON.parse(localStorage.getItem('lib_favorites') || '{}');
+let reviews = JSON.parse(localStorage.getItem('lib_reviews') || '{}');
+let selectedRating = 0;
+let currentBookId = null;
+
+function save() {
+  localStorage.setItem('lib_users', JSON.stringify(users));
+  localStorage.setItem('lib_current', JSON.stringify(currentUser));
+  localStorage.setItem('lib_favorites', JSON.stringify(favorites));
+  localStorage.setItem('lib_reviews', JSON.stringify(reviews));
+}
+
+// ─── NAV ─────────────────────────────────────────────────────────────────────
+
+function updateNav() {
+  const loggedIn = !!currentUser;
+  document.getElementById('loginNavBtn').style.display = loggedIn ? 'none' : '';
+  document.getElementById('logoutNavBtn').style.display = loggedIn ? '' : 'none';
+  document.getElementById('favNavBtn').style.display = loggedIn ? '' : 'none';
+  document.getElementById('profileNavBtn').style.display = loggedIn ? '' : 'none';
+}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+
+  if (name === 'home') renderBooks(BOOKS);
+  if (name === 'favorites') renderFavorites();
+  if (name === 'profile') renderProfile();
+}
+
+// ─── AUTH ─────────────────────────────────────────────────────────────────────
+
+function register() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim().toLowerCase();
+  const password = document.getElementById('regPassword').value;
+  const msgEl = document.getElementById('registerMsg');
+
+  if (!name || !email || !password) return showMsg(msgEl, 'error', 'Заполните все поля');
+  if (password.length < 6) return showMsg(msgEl, 'error', 'Пароль минимум 6 символов');
+  if (users.find(u => u.email === email)) return showMsg(msgEl, 'error', 'Email уже зарегистрирован');
+
+  const user = { id: Date.now(), name, email, password };
+  users.push(user);
+  currentUser = user;
+  if (!favorites[user.id]) favorites[user.id] = [];
+  save();
+  updateNav();
+  showMsg(msgEl, 'success', 'Аккаунт создан!');
+  setTimeout(() => showPage('home'), 800);
+}
+
+function login() {
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const msgEl = document.getElementById('loginMsg');
+
+  const user = users.find(u => u.email === email && u.password === password);
+  if (!user) return showMsg(msgEl, 'error', 'Неверный email или пароль');
+
+  currentUser = user;
+  if (!favorites[user.id]) favorites[user.id] = [];
+  save();
+  updateNav();
+  showMsg(msgEl, 'success', 'Добро пожаловать, ' + user.name + '!');
+  setTimeout(() => showPage('home'), 700);
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem('lib_current');
+  updateNav();
+  showPage('home');
+}
+
+function showMsg(el, type, text) {
+  el.innerHTML = `<div class="msg ${type}">${text}</div>`;
+}
+
+// ─── BOOKS ────────────────────────────────────────────────────────────────────
+
+function renderBooks(books) {
+  const grid = document.getElementById('booksGrid');
+  grid.innerHTML = books.map(b => bookCard(b)).join('');
+}
+
+function bookCard(b) {
+  const uid = currentUser ? currentUser.id : null;
+  const isFav = uid && favorites[uid] && favorites[uid].includes(b.id);
+  const avgRating = getAvgRating(b.id);
+  return `
+    <div class="book-card" onclick="openBook(${b.id})">
+      <div class="book-cover" style="background:${b.color};color:${b.textColor}">
+        <span style="font-size:52px">${b.emoji}</span>
+        ${uid ? `<button class="fav-btn" onclick="toggleFav(event,${b.id})">${isFav ? '❤️' : '🤍'}</button>` : ''}
+      </div>
+      <div class="book-info">
+        <div class="book-title">${b.title}</div>
+        <div class="book-author">${b.author}</div>
+        <div class="book-rating">${avgRating ? '★'.repeat(Math.round(avgRating)) + ' ' + avgRating.toFixed(1) : '—'}</div>
+      </div>
+    </div>`;
+}
+
+function searchBooks() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const infoEl = document.getElementById('searchInfo');
+  const titleEl = document.getElementById('catalogTitle');
+
+  if (!q) {
+    infoEl.style.display = 'none';
+    titleEl.textContent = 'Все книги';
+    renderBooks(BOOKS);
+    return;
+  }
+
+  const found = BOOKS.filter(b =>
+    b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)
+  );
+
+  titleEl.textContent = 'Результаты поиска';
+  infoEl.style.display = '';
+  infoEl.textContent = `Найдено: ${found.length} книг`;
+  renderBooks(found);
+}
+
+function openBook(id) {
+  currentBookId = id;
+  const b = BOOKS.find(x => x.id === id);
+  const uid = currentUser ? currentUser.id : null;
+  const isFav = uid && favorites[uid] && favorites[uid].includes(b.id);
+  const bookReviews = reviews[b.id] || [];
+  const avgRating = getAvgRating(b.id);
+
+  document.getElementById('bookDetailContent').innerHTML = `
+    <div class="book-detail">
+      <div class="book-detail-cover" style="background:${b.color};color:${b.textColor}">${b.emoji}</div>
+      <div class="book-detail-info">
+        <h1>${b.title}</h1>
+        <div class="author">${b.author}</div>
+        <div class="book-meta">
+          <span>📅 ${b.year}</span>
+          <span class="genre-tag">${b.genre}</span>
+          <span style="color:var(--accent2)">★ ${avgRating ? avgRating.toFixed(1) + ' (' + bookReviews.length + ')' : 'Нет оценок'}</span>
+        </div>
+        <div class="book-desc">${b.desc}</div>
+        <div class="detail-actions">
+          ${uid ? `<button class="btn btn-outline" onclick="toggleFav(event,${b.id})" id="favDetailBtn">${isFav ? '❤️ В избранном' : '🤍 В избранное'}</button>` : '<button class="btn btn-outline" onclick="showPage(\'login\')">🤍 Войдите, чтобы добавить</button>'}
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-section">
+      <div class="section-title">Отзывы</div>
+
+      ${uid ? `
+      <div class="review-form">
+        <h3>Оставить отзыв</h3>
+        <div class="stars-select" id="starsRow">
+          ${[1,2,3,4,5].map(n => `<button class="star-btn" onclick="setRating(${n})" data-s="${n}">★</button>`).join('')}
+        </div>
+        <div class="form-group">
+          <label>Ваш отзыв</label>
+          <textarea id="reviewText" rows="3" placeholder="Поделитесь впечатлениями..."></textarea>
+        </div>
+        <div id="reviewMsg"></div>
+        <button class="btn btn-primary" onclick="submitReview()">Опубликовать</button>
+      </div>` : '<p style="color:var(--muted);margin-bottom:24px">Войдите, чтобы оставить отзыв.</p>'}
+
+      <div id="reviewsList">
+        ${bookReviews.length ? bookReviews.map(r => reviewCard(r)).join('') : '<p class="no-items">Отзывов пока нет. Будьте первым!</p>'}
+      </div>
+    </div>`;
+
+  selectedRating = 0;
+  showPage('book');
+}
+
+function reviewCard(r) {
+  return `
+    <div class="review-card">
+      <div class="review-header">
+        <span class="reviewer-name">👤 ${r.userName}</span>
+        <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>`;
+}
+
+function setRating(n) {
+  selectedRating = n;
+  document.querySelectorAll('.star-btn').forEach(btn => {
+    btn.classList.toggle('active', parseInt(btn.dataset.s) <= n);
+  });
+}
+
+function submitReview() {
+  if (!currentUser) return;
+  const text = document.getElementById('reviewText').value.trim();
+  const msgEl = document.getElementById('reviewMsg');
+
+  if (!selectedRating) return showMsg(msgEl, 'error', 'Выберите оценку');
+  if (!text) return showMsg(msgEl, 'error', 'Напишите что-нибудь');
+
+  if (!reviews[currentBookId]) reviews[currentBookId] = [];
+
+  const exists = reviews[currentBookId].find(r => r.userId === currentUser.id);
+  if (exists) return showMsg(msgEl, 'error', 'Вы уже оставили отзыв на эту книгу');
+
+  reviews[currentBookId].push({
+    userId: currentUser.id,
+    userName: currentUser.name,
+    rating: selectedRating,
+    text
+  });
+  save();
+  showMsg(msgEl, 'success', 'Отзыв добавлен!');
+  document.getElementById('reviewsList').innerHTML = reviews[currentBookId].map(r => reviewCard(r)).join('');
+  document.getElementById('reviewText').value = '';
+  selectedRating = 0;
+  document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+}
+
+// ─── FAVORITES ───────────────────────────────────────────────────────────────
+
+function toggleFav(e, bookId) {
+  e.stopPropagation();
+  if (!currentUser) { showPage('login'); return; }
+  const uid = currentUser.id;
+  if (!favorites[uid]) favorites[uid] = [];
+  const idx = favorites[uid].indexOf(bookId);
+  if (idx === -1) favorites[uid].push(bookId);
+  else favorites[uid].splice(idx, 1);
+  save();
+
+  // refresh current view
+  const activePage = document.querySelector('.page.active').id;
+  if (activePage === 'page-home') renderBooks(BOOKS);
+  if (activePage === 'page-book') {
+    const isFav = favorites[uid].includes(bookId);
+    const btn = document.getElementById('favDetailBtn');
+    if (btn) btn.textContent = isFav ? '❤️ В избранном' : '🤍 В избранное';
+    // also refresh card fav btn
+  }
+  if (activePage === 'page-favorites') renderFavorites();
+}
+
+function renderFavorites() {
+  const grid = document.getElementById('favGrid');
+  const empty = document.getElementById('favEmpty');
+  if (!currentUser) { grid.innerHTML = ''; empty.style.display = ''; empty.textContent = 'Войдите, чтобы видеть избранное.'; return; }
+  const favIds = favorites[currentUser.id] || [];
+  const favBooks = BOOKS.filter(b => favIds.includes(b.id));
+  if (!favBooks.length) { grid.innerHTML = ''; empty.style.display = ''; return; }
+  empty.style.display = 'none';
+  grid.innerHTML = favBooks.map(b => bookCard(b)).join('');
+}
+
+// ─── PROFILE ─────────────────────────────────────────────────────────────────
+
+function renderProfile() {
+  if (!currentUser) { showPage('login'); return; }
+  const userReviews = [];
+  BOOKS.forEach(b => {
+    const r = (reviews[b.id] || []).find(r => r.userId === currentUser.id);
+    if (r) userReviews.push({ ...r, bookTitle: b.title });
+  });
+
+  document.getElementById('profileContent').innerHTML = `
+    <div class="user-greeting">👤 ${currentUser.name}</div>
+    <p style="color:var(--muted);margin-bottom:32px">${currentUser.email}</p>
+
+    <div class="section-title">Мои отзывы (${userReviews.length})</div>
+    ${userReviews.length ? userReviews.map(r => `
+      <div class="review-card">
+        <div class="review-header">
+          <span class="reviewer-name">📖 ${r.bookTitle}</span>
+          <span class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>
+        </div>
+        <div class="review-text">${r.text}</div>
+      </div>`).join('') : '<p class="no-items">Вы ещё не оставляли отзывов.</p>'}`;
+}
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+
+function getAvgRating(bookId) {
+  const rs = reviews[bookId];
+  if (!rs || !rs.length) return 0;
+  return rs.reduce((s, r) => s + r.rating, 0) / rs.length;
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+
+updateNav();
+renderBooks(BOOKS);
+</script>
+</body>
+</html>
